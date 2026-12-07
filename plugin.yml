@@ -1,0 +1,7 @@
+name: MeinPlugin
+version: 1.0
+main: de.mike.MeinPlugin
+api-version: '1.21'
+commands:
+  hello:
+    description: Willkommensnachricht
