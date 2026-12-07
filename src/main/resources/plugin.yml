@@ -3,5 +3,11 @@ version: 1.0
 main: de.mike.MeinPlugin
 api-version: '1.21'
 commands:
-  hello:
-    description: Willkommensnachricht
+  setwarp:
+    description: Setzt einen neuen Warp-Punkt
+    permission: meinplugin.setwarp
+  warp:
+    description: Teleportiert dich zu einem Warp-Punkt
+  delwarp:
+    description: Löscht einen Warp-Punkt
+    permission: meinplugin.delwarp
