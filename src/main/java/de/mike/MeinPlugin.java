@@ -9,6 +9,7 @@ import de.mike.commands.SpawnCommand;
 import de.mike.commands.TpaCommand;
 import de.mike.commands.WarpCommand;
 import de.mike.economy.EconomyManager;
+import de.mike.ranks.ScoreboardManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class MeinPlugin extends JavaPlugin {
@@ -62,6 +63,9 @@ public class MeinPlugin extends JavaPlugin {
         getCommand("money").setExecutor(economyCommand);
         getCommand("pay").setExecutor(economyCommand);
         getCommand("eco").setExecutor(economyCommand);
+
+        ScoreboardManager scoreboardManager = new ScoreboardManager(this);
+        getServer().getPluginManager().registerEvents(scoreboardManager, this);
     }
 
     public EconomyManager getEconomyManager() {
