@@ -1,6 +1,7 @@
 package de.mike;
 
 import de.mike.commands.BackSystem;
+import de.mike.commands.GamemodeCommand;
 import de.mike.commands.HomeCommand;
 import de.mike.commands.SpawnCommand;
 import de.mike.commands.WarpCommand;
@@ -16,6 +17,8 @@ public class MeinPlugin extends JavaPlugin {
             sender.sendMessage("§aHello, welcome to the server!");
             return true;
         });
+
+        getCommand("gm").setExecutor(new GamemodeCommand());
 
         WarpCommand warpCommand = new WarpCommand(this);
         getCommand("setwarp").setExecutor(warpCommand);
