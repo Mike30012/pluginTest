@@ -3,6 +3,9 @@ version: 1.0
 main: de.mike.MeinPlugin
 api-version: '1.21'
 commands:
+  gm:
+    description: Ändert deinen Spielmodus
+    permission: meinplugin.gm
   hello:
     description: Sendet eine Willkommensnachricht
   setwarp:
