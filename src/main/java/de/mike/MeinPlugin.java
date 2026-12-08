@@ -4,12 +4,14 @@ import de.mike.commands.BackSystem;
 import de.mike.commands.EconomyCommand;
 import de.mike.commands.GamemodeCommand;
 import de.mike.commands.HomeCommand;
+import de.mike.commands.ModerationCommand;
 import de.mike.commands.SmpTabCompleter;
 import de.mike.commands.SpawnCommand;
 import de.mike.commands.TpaCommand;
 import de.mike.commands.WarpCommand;
 import de.mike.economy.EconomyManager;
 import de.mike.gui.GuiSystem;
+import de.mike.gui.PunishGui;
 import de.mike.ranks.ScoreboardManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -72,6 +74,16 @@ public class MeinPlugin extends JavaPlugin {
         getCommand("shop").setExecutor(guiSystem);
         getCommand("warps").setExecutor(guiSystem);
         getServer().getPluginManager().registerEvents(guiSystem, this);
+
+        ModerationCommand modCommand = new ModerationCommand();
+        getCommand("kick").setExecutor(modCommand);
+        getCommand("ban").setExecutor(modCommand);
+        getCommand("tempban").setExecutor(modCommand);
+        getCommand("unban").setExecutor(modCommand);
+
+        PunishGui punishGui = new PunishGui();
+        getCommand("punish").setExecutor(punishGui);
+        getServer().getPluginManager().registerEvents(punishGui, this);
     }
 
     public EconomyManager getEconomyManager() {
