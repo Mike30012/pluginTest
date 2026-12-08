@@ -47,4 +47,18 @@ commands:
     permission: meinplugin.eco
   shop:
     description: Öffnet den SMP-Markt
-
+  kick:
+    description: Kickt einen Spieler vom Server
+    permission: meinplugin.kick
+  ban:
+    description: Bannt einen Spieler permanent
+    permission: meinplugin.ban
+  tempban:
+    description: Bannt einen Spieler temporär
+    permission: meinplugin.tempban
+  unban:
+    description: Entbannt einen Spieler
+    permission: meinplugin.unban
+  punish:
+    description: Öffnet das Bestrafungs-Menü für einen Spieler
+    permission: meinplugin.punish
