@@ -29,3 +29,9 @@ commands:
     description: Löscht dein Home
   back:
     description: Teleportiert dich zu deinem letzten Todespunkt
+  tpa:
+    description: Sendet eine Teleport-Anfrage
+  tpaccept:
+    description: Nimmt eine Teleport-Anfrage an
+  tpdeny:
+    description: Lehnt eine Teleport-Anfrage ab
