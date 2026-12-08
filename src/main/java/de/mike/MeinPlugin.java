@@ -1,20 +1,25 @@
 package de.mike;
 
 import de.mike.commands.BackSystem;
+import de.mike.commands.EconomyCommand;
 import de.mike.commands.GamemodeCommand;
 import de.mike.commands.HomeCommand;
 import de.mike.commands.SmpTabCompleter;
 import de.mike.commands.SpawnCommand;
 import de.mike.commands.TpaCommand;
 import de.mike.commands.WarpCommand;
+import de.mike.economy.EconomyManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class MeinPlugin extends JavaPlugin {
+
+    private EconomyManager economyManager;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
 
+        this.economyManager = new EconomyManager(this);
         SmpTabCompleter tabCompleter = new SmpTabCompleter(this);
 
         getCommand("hello").setExecutor((sender, cmd, label, args) -> {
@@ -52,5 +57,14 @@ public class MeinPlugin extends JavaPlugin {
         getCommand("tpa").setExecutor(tpaCommand);
         getCommand("tpaccept").setExecutor(tpaCommand);
         getCommand("tpdeny").setExecutor(tpaCommand);
+
+        EconomyCommand economyCommand = new EconomyCommand(economyManager);
+        getCommand("money").setExecutor(economyCommand);
+        getCommand("pay").setExecutor(economyCommand);
+        getCommand("eco").setExecutor(economyCommand);
+    }
+
+    public EconomyManager getEconomyManager() {
+        return economyManager;
     }
 }
