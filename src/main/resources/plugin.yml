@@ -2,6 +2,7 @@ name: MeinPlugin
 version: 1.0
 main: de.mike.MeinPlugin
 api-version: '1.21'
+softdepend: [LuckPerms]
 commands:
   gm:
     description: Ändert deinen Spielmodus
