@@ -14,6 +14,8 @@ commands:
     permission: meinplugin.setwarp
   warp:
     description: Teleportiert dich zu einem Warp-Punkt
+  warps:
+    description: Öffnet das Warp-Menü
   delwarp:
     description: Löscht einen Warp-Punkt
     permission: meinplugin.delwarp
@@ -43,3 +45,6 @@ commands:
   eco:
     description: Verwaltet Kontostände
     permission: meinplugin.eco
+  shop:
+    description: Öffnet den SMP-Markt
+
