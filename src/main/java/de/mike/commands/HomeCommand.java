@@ -6,16 +6,15 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.jetbrains.annotations.NotNull;
 
-public class SpawnCommand implements CommandExecutor, Listener {
+import java.util.Set;
+
+public class HomeCommand implements CommandExecutor {
 
     private final MeinPlugin plugin;
 
-    public SpawnCommand(MeinPlugin plugin) {
+    public HomeCommand(MeinPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -26,35 +25,55 @@ public class SpawnCommand implements CommandExecutor, Listener {
             return true;
         }
 
-        if (command.getName().equalsIgnoreCase("setspawn")) {
-            plugin.getConfig().set("spawn", player.getLocation());
+        String basePath = "homes." + player.getUniqueId();
+        String cmd = command.getName().toLowerCase();
+
+        if (cmd.equals("sethome")) {
+            String homeName = args.length > 0 ? args[0].toLowerCase() : "home";
+            if (plugin.getConfig().getConfigurationSection(basePath) != null) {
+                Set<String> existing = plugin.getConfig().getConfigurationSection(basePath).getKeys(false);
+                if (!existing.contains(homeName) && existing.size() >= 3) {
+                    player.sendMessage("§cDu kannst maximal 3 Homes setzen!");
+                    return true;
+                }
+            }
+            plugin.getConfig().set(basePath + "." + homeName, player.getLocation());
             plugin.saveConfig();
-            player.sendMessage("§aDer Server-Spawn wurde gesetzt!");
+            player.sendMessage("§aHome §e" + homeName + " §awurde gespeichert!");
             return true;
         }
 
-        if (command.getName().equalsIgnoreCase("spawn")) {
-            Location spawn = plugin.getConfig().getLocation("spawn");
-            if (spawn == null) {
-                player.sendMessage("§cEs wurde noch kein Spawn gesetzt!");
+        if (cmd.equals("delhome")) {
+            String homeName = args.length > 0 ? args[0].toLowerCase() : "home";
+            if (!plugin.getConfig().contains(basePath + "." + homeName)) {
+                player.sendMessage("§cDieses Home existiert nicht!");
                 return true;
             }
-            player.teleport(spawn);
-            player.sendMessage("§aDu wurdest zum §eSpawn §ateleportiert!");
+            plugin.getConfig().set(basePath + "." + homeName, null);
+            plugin.saveConfig();
+            player.sendMessage("§aHome §e" + homeName + " §awurde gelöscht!");
+            return true;
+        }
+
+        if (cmd.equals("home")) {
+            if (args.length == 0 && plugin.getConfig().getConfigurationSection(basePath) != null) {
+                Set<String> homes = plugin.getConfig().getConfigurationSection(basePath).getKeys(false);
+                if (homes.size() > 1) {
+                    player.sendMessage("§7Deine Homes: §e" + String.join(", ", homes));
+                    return true;
+                }
+            }
+            String homeName = args.length > 0 ? args[0].toLowerCase() : "home";
+            Location loc = plugin.getConfig().getLocation(basePath + "." + homeName);
+            if (loc == null) {
+                player.sendMessage("§cHome §e" + homeName + " §cwurde nicht gefunden!");
+                return true;
+            }
+            player.teleport(loc);
+            player.sendMessage("§aWillkommen zu Hause (§e" + homeName + "§a)!");
             return true;
         }
 
         return false;
-    }
-
-    @EventHandler
-    public void onFirstJoin(PlayerJoinEvent event) {
-        Player player = event.getPlayer();
-        if (!player.hasPlayedBefore()) {
-            Location spawn = plugin.getConfig().getLocation("spawn");
-            if (spawn != null) {
-                player.teleport(spawn);
-            }
-        }
     }
 }
