@@ -1,13 +1,31 @@
-name: MeinPlugin
-version: 1.0
-main: de.mike.MeinPlugin
-api-version: '1.21'
-commands:
-  setwarp:
-    description: Setzt einen neuen Warp-Punkt
-    permission: meinplugin.setwarp
-  warp:
-    description: Teleportiert dich zu einem Warp-Punkt
-  delwarp:
-    description: Löscht einen Warp-Punkt
-    permission: meinplugin.delwarp
+name: Build Minecraft Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: Java 21 einrichten
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Mit Maven kompilieren
+        run: mvn -B package --file pom.xml
+
+      - name: Fertige JAR hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeinPlugin-JAR
+          path: target/*.jar
