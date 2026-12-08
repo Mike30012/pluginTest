@@ -5,6 +5,7 @@ import de.mike.commands.GamemodeCommand;
 import de.mike.commands.HomeCommand;
 import de.mike.commands.SmpTabCompleter;
 import de.mike.commands.SpawnCommand;
+import de.mike.commands.TpaCommand;
 import de.mike.commands.WarpCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -46,5 +47,10 @@ public class MeinPlugin extends JavaPlugin {
         BackSystem backSystem = new BackSystem();
         getCommand("back").setExecutor(backSystem);
         getServer().getPluginManager().registerEvents(backSystem, this);
+
+        TpaCommand tpaCommand = new TpaCommand();
+        getCommand("tpa").setExecutor(tpaCommand);
+        getCommand("tpaccept").setExecutor(tpaCommand);
+        getCommand("tpdeny").setExecutor(tpaCommand);
     }
 }
