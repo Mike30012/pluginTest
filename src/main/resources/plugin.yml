@@ -35,3 +35,10 @@ commands:
     description: Nimmt eine Teleport-Anfrage an
   tpdeny:
     description: Lehnt eine Teleport-Anfrage ab
+  money:
+    description: Zeigt deinen Kontostand
+  pay:
+    description: Überweist Coins an einen Spieler
+  eco:
+    description: Verwaltet Kontostände
+    permission: meinplugin.eco
