@@ -3,6 +3,7 @@ package de.mike;
 import de.mike.commands.BackSystem;
 import de.mike.commands.GamemodeCommand;
 import de.mike.commands.HomeCommand;
+import de.mike.commands.SmpTabCompleter;
 import de.mike.commands.SpawnCommand;
 import de.mike.commands.WarpCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -13,17 +14,22 @@ public class MeinPlugin extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
 
+        SmpTabCompleter tabCompleter = new SmpTabCompleter(this);
+
         getCommand("hello").setExecutor((sender, cmd, label, args) -> {
             sender.sendMessage("§aHello, welcome to the server!");
             return true;
         });
 
         getCommand("gm").setExecutor(new GamemodeCommand());
+        getCommand("gm").setTabCompleter(tabCompleter);
 
         WarpCommand warpCommand = new WarpCommand(this);
         getCommand("setwarp").setExecutor(warpCommand);
         getCommand("warp").setExecutor(warpCommand);
+        getCommand("warp").setTabCompleter(tabCompleter);
         getCommand("delwarp").setExecutor(warpCommand);
+        getCommand("delwarp").setTabCompleter(tabCompleter);
 
         SpawnCommand spawnCommand = new SpawnCommand(this);
         getCommand("setspawn").setExecutor(spawnCommand);
@@ -33,7 +39,9 @@ public class MeinPlugin extends JavaPlugin {
         HomeCommand homeCommand = new HomeCommand(this);
         getCommand("sethome").setExecutor(homeCommand);
         getCommand("home").setExecutor(homeCommand);
+        getCommand("home").setTabCompleter(tabCompleter);
         getCommand("delhome").setExecutor(homeCommand);
+        getCommand("delhome").setTabCompleter(tabCompleter);
 
         BackSystem backSystem = new BackSystem();
         getCommand("back").setExecutor(backSystem);
