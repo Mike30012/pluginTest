@@ -2,63 +2,14 @@ name: MeinPlugin
 version: 1.0
 main: de.mike.MeinPlugin
 api-version: '1.21'
-softdepend: [LuckPerms]
 commands:
-  gm:
-    description: Ändert deinen Spielmodus
-    permission: meinplugin.gm
-  hello:
-    description: Sendet eine Willkommensnachricht
   setwarp:
-    description: Setzt einen neuen Warp-Punkt
+    description: Setzt einen Warp-Punkt
     permission: meinplugin.setwarp
   warp:
-    description: Teleportiert dich zu einem Warp-Punkt
-  warps:
-    description: Öffnet das Warp-Menü
+    description: Teleportiert zu einem Warp-Punkt
   delwarp:
     description: Löscht einen Warp-Punkt
     permission: meinplugin.delwarp
-  setspawn:
-    description: Setzt den Server-Spawn
-    permission: meinplugin.setspawn
-  spawn:
-    description: Teleportiert dich zum Spawn
-  sethome:
-    description: Setzt dein Home
-  home:
-    description: Teleportiert dich zu deinem Home
-  delhome:
-    description: Löscht dein Home
-  back:
-    description: Teleportiert dich zu deinem letzten Todespunkt
-  tpa:
-    description: Sendet eine Teleport-Anfrage
-  tpaccept:
-    description: Nimmt eine Teleport-Anfrage an
-  tpdeny:
-    description: Lehnt eine Teleport-Anfrage ab
-  money:
-    description: Zeigt deinen Kontostand
-  pay:
-    description: Überweist Coins an einen Spieler
-  eco:
-    description: Verwaltet Kontostände
-    permission: meinplugin.eco
-  shop:
-    description: Öffnet den SMP-Markt
-  kick:
-    description: Kickt einen Spieler vom Server
-    permission: meinplugin.kick
-  ban:
-    description: Bannt einen Spieler permanent
-    permission: meinplugin.ban
-  tempban:
-    description: Bannt einen Spieler temporär
-    permission: meinplugin.tempban
-  unban:
-    description: Entbannt einen Spieler
-    permission: meinplugin.unban
-  punish:
-    description: Öffnet das Bestrafungs-Menü für einen Spieler
-    permission: meinplugin.punish
+  land:
+    description: Verwaltet dein 32x32-Grundstück
