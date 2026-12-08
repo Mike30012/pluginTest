@@ -3,6 +3,8 @@ version: 1.0
 main: de.mike.MeinPlugin
 api-version: '1.21'
 commands:
+  hello:
+    description: Sendet eine Willkommensnachricht
   setwarp:
     description: Setzt einen neuen Warp-Punkt
     permission: meinplugin.setwarp
@@ -11,3 +13,16 @@ commands:
   delwarp:
     description: Löscht einen Warp-Punkt
     permission: meinplugin.delwarp
+  setspawn:
+    description: Setzt den Server-Spawn
+    permission: meinplugin.setspawn
+  spawn:
+    description: Teleportiert dich zum Spawn
+  sethome:
+    description: Setzt dein Home
+  home:
+    description: Teleportiert dich zu deinem Home
+  delhome:
+    description: Löscht dein Home
+  back:
+    description: Teleportiert dich zu deinem letzten Todespunkt
